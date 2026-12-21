@@ -251,9 +251,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <div>
       <h2 id="fh">Don't lose the thread.</h2>
       <p>Follow along for chapter alerts, covers before anyone else sees them, and the lines that didn't make the cut.</p>
-      <p class="mail">Or write to me: <a href="mailto:authorflyingdove@gmail.com">authorflyingdove@gmail.com</a></p>
+      <p class="mail">Or write to me: <a href="mailto:authorflyingdove@gmail.com" data-gc="email">authorflyingdove@gmail.com</a></p>
     </div>
-    <div class="soc"><a class="btn ghost" href="https://www.tiktok.com/@author.flyingdove">Follow on TikTok</a><a class="btn ghost" href="https://www.instagram.com/authorflyingdove/">Follow on Instagram</a><a class="btn" href="https://www.facebook.com/author.flyingdove" id="fb">Follow on Facebook<span id="tie" aria-hidden="true"></span></a></div>
+    <div class="soc"><a class="btn ghost" href="https://www.tiktok.com/@author.flyingdove" data-gc="follow-tiktok">Follow on TikTok</a><a class="btn ghost" href="https://www.instagram.com/authorflyingdove/" data-gc="follow-instagram">Follow on Instagram</a><a class="btn" href="https://www.facebook.com/author.flyingdove" id="fb" data-gc="follow-facebook">Follow on Facebook<span id="tie" aria-hidden="true"></span></a></div>
   </div>
 </section>
 <footer>
@@ -311,7 +311,7 @@ const title=b=>esc(b.pre)+'<em>'+esc(b.tw)+'</em>'+esc(b.post);
 document.getElementById('shelf').innerHTML=books.map((b,i)=>
  '<article class="book'+((b.flip?!(i%2):i%2)?' flip':'')+(b.scene?' has-scene':'')+(b.small?' small':'')+'" id="book-'+b.id+'">'+
  '<div class="cover"><img src="'+b.id+'.webp" alt="'+esc(b.pre+b.tw+b.post)+' cloth-bound cover, foil-stamped title, tied with red thread" width="600" height="600" loading="lazy"><span class="knot"></span></div>'+
- '<div><h3>'+title(b)+'</h3><p class="tags">'+esc(b.tags)+'</p><blockquote>'+esc(b.q)+'</blockquote><p class="pitch">'+esc(b.pitch)+'</p><p class="where">'+(b.status?esc(b.status)+' · ':'')+'Read it on <b>'+(b.link?'<a href="'+esc(b.link)+'">'+esc(b.where)+'</a>':esc(b.where))+'</b></p><span class="hand">'+esc(b.note)+'</span></div></article>').join('');
+ '<div><h3>'+title(b)+'</h3><p class="tags">'+esc(b.tags)+'</p><blockquote>'+esc(b.q)+'</blockquote><p class="pitch">'+esc(b.pitch)+'</p><p class="where">'+(b.status?esc(b.status)+' · ':'')+'Read it on <b>'+(b.link?'<a href="'+esc(b.link)+'" data-gc="read-'+b.id+'">'+esc(b.where)+'</a>':esc(b.where))+'</b></p><span class="hand">'+esc(b.note)+'</span></div></article>').join('');
 
 if(books.length<2){document.getElementById('start').hidden=true;document.querySelector('a[href="#start"]').parentElement.hidden=true}
 for(const b of books)if(b.scene){const d=document.createElement('div');d.className='scene';d.dataset.for='book-'+b.id;d.dataset.zoom=b.zoom||1;d.dataset.ax=b.ax==null?0.55:b.ax;d.dataset.fx=b.fx||0.7;d.setAttribute('aria-hidden','true');
@@ -330,7 +330,7 @@ const set=(i,dir,k)=>{
  for(const el of thumbs.querySelectorAll('button'))el.setAttribute('aria-current',+el.dataset.i===idx);
  showEl.style.setProperty('--sc',b.sc);
  sealT.textContent=(b.seal+' \u00b7 ').repeat(b.seal.length>12?1:2);
- info.innerHTML='<p class="count">'+(idx+1)+' of '+books.length+' · '+esc(m.why)+'</p><h3'+((b.pre+b.tw+b.post).length>34?' class="long"':'')+'>'+title(b)+'</h3><p class="q">'+esc(b.q)+'</p><p class="w">Read it on '+esc(b.where)+'</p>'+(b.link?'<a class="go" href="'+esc(b.link)+'">Read on '+esc(b.where)+'</a>':'<a class="go" href="#book-'+b.id+'">See the book</a>');
+ info.innerHTML='<p class="count">'+(idx+1)+' of '+books.length+' · '+esc(m.why)+'</p><h3'+((b.pre+b.tw+b.post).length>34?' class="long"':'')+'>'+title(b)+'</h3><p class="q">'+esc(b.q)+'</p><p class="w">Read it on '+esc(b.where)+'</p>'+(b.link?'<a class="go" href="'+esc(b.link)+'" data-gc="switcher-read-'+b.id+'">Read on '+esc(b.where)+'</a>':'<a class="go" href="#book-'+b.id+'">See the book</a>');
  art.alt=b.pre+b.tw+b.post+' cover';
  if(first||still.matches){art.src=b.id+'.webp';first=false;return}
  art.classList.add('out');
@@ -577,6 +577,14 @@ const start=cv=>{
 };
 const go=()=>{for(const cv of document.querySelectorAll('canvas.live'))start(cv)};
 if('IntersectionObserver' in window){const io=new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();go()}},{rootMargin:'400px'});io.observe(document.getElementById('books'))}
+}
+
+// Visitor counter (GoatCounter: no cookies, no consent banner). Counts page views on the live site, plus clicks on reading links, follow buttons and email.
+{
+if(location.hostname.endsWith('flyingdovebooks.com')){
+ const g=document.createElement('script');g.async=true;g.src='//gc.zgo.at/count.js';g.dataset.goatcounter='https://flyingdovebooks.goatcounter.com/count';document.body.appendChild(g);
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-gc]');if(a&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:a.dataset.gc,title:(a.textContent||'').trim().slice(0,80),event:true})});
+}
 }
 </script>
 </body>
