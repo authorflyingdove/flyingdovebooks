@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlyingDove — tied together, whatever it costs</title>
+<meta name="claude:search" content="Author website for the romance writer FlyingDove in the Red Thread look. A dark page with rendered foil-stamped books; a living cinematic hero photo (a hand untying a red ribbon from a black book) where the ribbon sways and the light breathes, tied in red thread; as you scroll, the red thread draws itself down the page and ties each book to the next. Includes the four books with hooks and where to read them, a mood picker, an about section and a Facebook follow link. Like a scroll-story landing page.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="FlyingDove writes werewolf romance with every feeling on the surface: rejected mates, poisoned crowns and alphas who come back too late. Read on GoodNovel.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.flyingdovebooks.com/">
+<meta property="og:title" content="FlyingDove: tied together, whatever it costs">
+<meta property="og:description" content="Romance that says it out loud. Rejected mates, poisoned crowns and alphas who come back too late. Read on GoodNovel.">
+<meta property="og:image" content="https://www.flyingdovebooks.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;600;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+/* Red Thread, night edition: near-black ground, silver-white type, one thread red. DM Serif Display for titles, Karla for reading, Reenie Beanie for the handwritten notes. The thread is the only red thing that moves. */
+:root{color-scheme:dark;--bg:#121014;--card:#1b191e;--ink:#efedf0;--mute:#a7a4ac;--red:#d3143a;--line:#2c2930}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Karla,system-ui,sans-serif;overflow-x:clip;position:relative}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.02;margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.hand{font-family:"Reenie Beanie",cursive;color:#ff4d6a;font-size:30px;line-height:1}
+em{font-style:italic;color:#ff4d6a}
+#thread{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0;overflow:visible;filter:drop-shadow(0 0 7px rgba(211,20,58,.55))}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .4s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg id="thread" aria-hidden="true"><path id="tpath" fill="none" stroke="#d3143a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(18,16,20,.92);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 27px "DM Serif Display",serif}
+.logo svg{width:32px;height:32px;flex:none}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:600}
+nav ul a{text-decoration:none;padding:12px 0;display:inline-block}
+nav ul a:hover{color:var(--red)}
+@media(max-width:600px){nav ul{gap:14px;font-size:14px}nav ul li:nth-child(2){display:none}}
+</style>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="FlyingDove home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#d3143a" stroke-width="1.6"/><text x="20" y="25" text-anchor="middle" font-family="DM Serif Display,serif" font-size="17" fill="#efedf0">F<tspan font-style="italic">D</tspan></text><path d="M7 31c5-2 9 2 13 0s8-3 13 0" fill="none" stroke="#d3143a" stroke-width="1.6" stroke-linecap="round"/></svg>
+      FlyingDove
+    </a>
+    <ul>
+      <li><a href="#books">Books</a></li>
+      <li><a href="#start">Start here</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#follow">Follow</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.hero{height:190vh;position:relative}
+.stick{position:relative;position:sticky;top:68px;min-height:calc(100vh - 68px);display:flex;align-items:center;padding:20px 0}
+.stick>.wrap{width:100%}
+.photo{position:absolute;left:0;right:0;top:-68px;bottom:0;overflow:hidden;z-index:0;background:#0b0908}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 55%;transform-origin:68% 55%;animation:breathe 14s ease-in-out infinite alternate}
+.photo canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .4s}
+.photo.gl canvas{opacity:1}.photo.gl img{visibility:hidden}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,9,8,.88) 0%,rgba(11,9,8,.55) 32%,rgba(11,9,8,0) 58%),linear-gradient(0deg,#121014 0%,rgba(18,16,20,0) 22%)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes fadein{from{opacity:0}to{opacity:1}}.hero .wrap>div>.hand{animation-name:fadein}
+.hero .wrap>div>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}.hero .wrap>div>*:nth-child(1){animation-delay:1.4s}.hero .wrap>div>*:nth-child(2){animation-delay:1.7s}.hero .wrap>div>*:nth-child(3){animation-delay:1.9s}.hero .wrap>div>*:nth-child(5){animation-delay:2.1s}
+@keyframes breathe{from{filter:brightness(.96)}to{filter:brightness(1.06)}}
+.stick>.wrap{position:relative;z-index:1}
+.hero .wrap{grid-template-columns:minmax(0,1fr)!important}
+.hero .wrap>div{max-width:620px}
+@media(max-width:820px){.hero{height:auto}.stick{position:relative;top:0;min-height:0;display:block;padding:0}.photo{position:relative;top:0;height:min(112vw,620px)}.photo img{object-position:79% 50%;transform-origin:70% 55%}.photo::after{background:linear-gradient(180deg,rgba(18,16,20,.35) 0%,rgba(18,16,20,0) 18%,rgba(18,16,20,0) 66%,#121014 100%)}.stick>.wrap{margin-top:-64px;padding-bottom:48px}.hint{display:none}}
+#dust{position:absolute;left:0;top:-68px;width:100%;height:calc(100% + 68px);pointer-events:none;z-index:0}
+.hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:13px;color:var(--mute);transition:opacity .3s}
+@media (prefers-reduced-motion:reduce){.hero{height:auto}.stick{position:static}.hint{display:none}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:center}
+.hero h1{font-size:clamp(52px,7.4vw,104px);line-height:.96}
+.hero p{font-size:19px;max-width:33ch;color:var(--mute);margin:24px 0 10px}
+.hero .hand{margin:0 0 26px 2px;transform:rotate(-3deg);display:inline-block}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;background:var(--ink);color:#121014;text-decoration:none;font-weight:700;font-size:16px;border:0;cursor:pointer}
+.btn:hover{background:var(--red);color:#fff}
+.pic{position:relative;margin:0 -90px 0 -40px}
+.pic img{display:block;width:100%;height:auto;aspect-ratio:1000/833}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.pic{margin:0 -20px}}
+</style>
+<header class="hero" id="top">
+ <div class="stick">
+  <div class="photo" id="pic"><canvas id="live" aria-hidden="true"></canvas><img id="heroimg" src="hero.webp" srcset="hero-s.webp 836w, hero.webp 1672w" sizes="100vw" alt="A hand with dark red nails pulling the end of a red satin ribbon tied in a bow around a black cloth book, dust floating in a beam of warm light" width="1672" height="941" fetchpriority="high"></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <h1>Tied together, <em>whatever it costs.</em></h1>
+      <p>Rejected mates, poisoned crowns and alphas who come back too late. Romance with every feeling on the surface.</p>
+      <span class="hand">he says it out loud. every time.</span><br>
+      <a class="btn" href="#books">Follow the thread</a>
+    </div>
+    
+  </div>
+  <span class="hint" id="hint" aria-hidden="true" style="z-index:2">scroll</span>
+ </div>
+</header>
+
+<style>
+#books{padding:40px 0 20px}
+#books>.wrap>h2{font-size:clamp(46px,6vw,76px);margin-bottom:8px}
+#books>.wrap>p{margin:0 0 30px;color:var(--mute);max-width:52ch}
+.book{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:48px;align-items:center;padding:40px 0}
+.book.flip{grid-template-columns:minmax(0,1fr) minmax(0,420px)}
+.book.flip .cover{order:2}
+.cover{position:relative;perspective:900px}
+.cover img{transition:transform .25s ease}
+.cover img{display:block;width:100%;height:auto;aspect-ratio:1}
+.knot{position:absolute;width:2px;height:2px;top:52%;left:28%}
+.book h3{font-size:clamp(32px,3.6vw,46px);margin-bottom:10px}
+@media(max-width:760px){#thread{opacity:.4}}
+.scene{position:absolute;left:0;right:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sc-in{position:absolute}
+.sc-in img{width:100%;height:100%;display:block}
+.sc-in canvas.live{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}.sc-in.gl canvas.live{opacity:1}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,16,20,.92) 0%,rgba(18,16,20,.6) 38%,rgba(18,16,20,0) 62%),linear-gradient(180deg,#121014 0%,rgba(18,16,20,0) 14%,rgba(18,16,20,0) 82%,#121014 100%)}
+.rain{position:absolute;overflow:hidden;opacity:.5;mix-blend-mode:screen;background-image:repeating-linear-gradient(100deg,rgba(200,215,255,0) 0 22px,rgba(200,215,255,.22) 22px 23px,rgba(200,215,255,0) 23px 47px),repeating-linear-gradient(97deg,rgba(200,215,255,0) 0 31px,rgba(200,215,255,.14) 31px 32px,rgba(200,215,255,0) 32px 61px);background-size:100% 180px,100% 240px;animation:rain .9s linear infinite}
+@keyframes rain{to{background-position:-30px 180px,-40px 240px}}
+.glow{position:absolute;width:12vw;height:12vw;margin:-6vw 0 0 -6vw;border-radius:50%;background:radial-gradient(circle,rgba(255,190,110,.42) 0%,rgba(255,170,90,.12) 40%,rgba(255,170,90,0) 70%);mix-blend-mode:screen;animation:flick 2.6s infinite}
+.glow.m{width:9vw;height:9vw;margin:-4.5vw 0 0 -4.5vw;background:radial-gradient(circle,rgba(200,220,255,.35) 0%,rgba(190,210,255,.08) 45%,rgba(190,210,255,0) 70%);animation:moon 7s ease-in-out infinite alternate}
+@keyframes flick{0%,100%{opacity:.85;transform:scale(1)}12%{opacity:.6}20%{opacity:.95;transform:scale(1.04)}37%{opacity:.7}55%{opacity:1;transform:scale(.98)}70%{opacity:.75}86%{opacity:.92}}
+@keyframes moon{from{opacity:.55}to{opacity:1}}
+.book.has-scene{min-height:min(62vw,720px);padding:70px 0}
+.book.has-scene .cover{align-self:end;max-width:400px;justify-self:end}
+.book.has-scene.small .cover{max-width:310px;justify-self:start}
+.book.has-scene blockquote{text-shadow:0 2px 18px rgba(0,0,0,.6)}
+@media(max-width:760px){.scene::after{display:none}.sc-in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#121014 0%,rgba(18,16,20,0) 14%,rgba(18,16,20,0) 62%,#121014 100%)}#shelf .book.has-scene{padding-top:100vw;padding-bottom:40px}#shelf .book.has-scene .cover{order:-1;justify-self:end;max-width:44vw;margin:-46vw 2vw 0 0}#shelf .book.has-scene.small .cover{justify-self:start;margin:-46vw 0 0 0}.book.has-scene h3{text-shadow:0 2px 16px rgba(0,0,0,.8)}}
+.book .tags{font-size:15px;color:var(--mute);margin:0 0 18px}
+.book blockquote{margin:0 0 16px;font:italic 400 clamp(22px,2.2vw,27px)/1.3 "DM Serif Display",serif}
+.book .pitch{margin:0 0 18px;max-width:58ch}
+.book .where{margin:0;font-size:15px}
+.book .where b{color:#ff4d6a}
+.book .where a{color:#ff4d6a;text-underline-offset:3px}
+.book .hand{font-size:27px;margin-top:12px;display:block;transform:rotate(-2deg)}
+@media(max-width:760px){.book,.book.flip{grid-template-columns:minmax(0,1fr);gap:18px;padding:32px 0}.book.flip .cover{order:0}.cover{max-width:340px}}
+</style>
+<section id="books" aria-labelledby="bh">
+  <div class="wrap">
+    <h2 id="bh">The books</h2>
+    <p>Every story makes the same promise: two people who were never supposed to find each other, and do.</p>
+    <div id="shelf"></div>
+  </div>
+</section>
+
+<style>
+#start{padding:80px 0 60px}
+.show{position:relative;overflow:hidden;background:var(--sc,#1d3557);transition:background-color .6s ease;color:#fff;padding:clamp(26px,4.5vw,56px)}
+.show h2{font-size:clamp(30px,3.4vw,42px);margin-bottom:6px}
+.show .lead{margin:0 0 20px;color:rgba(255,255,255,.8)}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.picks button{font:600 15px Karla,sans-serif;min-height:44px;padding:0 16px;background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;cursor:pointer;border-radius:999px}
+.picks button[aria-pressed=true]{background:#fff;color:#121014;border-color:#fff}
+.picks button:hover{border-color:#fff}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;min-height:460px}
+.count{font-size:14px;color:rgba(255,255,255,.75);margin:0 0 10px}
+.stage h3{font-size:clamp(40px,5.6vw,76px);line-height:.98;margin-bottom:16px}
+.stage h3.long{font-size:clamp(32px,3.6vw,50px)}
+.stage h3 em{color:#fff;opacity:.92}
+.stage .q{font:italic 400 clamp(20px,2vw,24px)/1.35 "DM Serif Display",serif;margin:0 0 12px}
+.stage .w{margin:0 0 22px;color:rgba(255,255,255,.82);font-size:15px}
+.stage .go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:#fff;color:#121014;text-decoration:none;font-weight:700}
+.stage .go:hover{background:#121014;color:#fff}
+.art{position:relative}
+.art img{display:block;width:100%;height:auto;aspect-ratio:1;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .35s ease}
+.art img.out{opacity:0;transform:translateX(60px) rotate(8deg) scale(.92)}
+.art img.pre{opacity:0;transform:translateX(-60px) rotate(-8deg) scale(.92);transition:none}
+.seal{position:absolute;right:4%;top:6%;width:132px;height:132px;animation:spin 18s linear infinite}
+.seal circle{fill:#f3eee6}
+.seal text{font:700 12.5px Karla,sans-serif;letter-spacing:2.6px;fill:#121014}
+.seal .c{font:400 34px "DM Serif Display",serif;letter-spacing:0;fill:#d3143a}
+@keyframes spin{to{transform:rotate(360deg)}}
+.strip{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px}
+.strip .ar{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-size:20px;cursor:pointer;flex:none}
+.strip .ar:hover{background:#fff;color:#121014}
+.thumbs{display:flex;gap:10px}
+.thumbs button{width:64px;height:64px;padding:2px;border:2px solid transparent;background:rgba(0,0,0,.18);cursor:pointer;border-radius:10px;transition:transform .2s}
+.thumbs button img{width:100%;height:100%;object-fit:contain;display:block}
+.thumbs button[aria-current=true]{border-color:#fff;transform:translateY(-4px)}
+@media(max-width:780px){.stage{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:420px;margin:0 auto}.seal{width:100px;height:100px}.thumbs button{width:52px;height:52px}}
+</style>
+<section id="start" aria-labelledby="sh">
+  <div class="wrap">
+    <div class="show" id="show">
+      <h2 id="sh">What can't you resist?</h2>
+      <p class="lead">Pick one, or flip through them.</p>
+      <div class="picks" id="picks" role="group" aria-label="Pick a mood"></div>
+      <div class="stage" aria-live="polite">
+        <div id="info"></div>
+        <div class="art">
+          <img id="artimg" src="qb.webp" alt="" width="600" height="600">
+          <svg class="seal" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="68"/><path id="sp" d="M70 70 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0" fill="none"/><text><textPath href="#sp" id="sealtxt">SECRET BABY · SECRET BABY ·</textPath></text><text class="c" x="70" y="82" text-anchor="middle">&#10084;</text></svg>
+        </div>
+      </div>
+      <div class="strip">
+        <button type="button" class="ar" id="prev" aria-label="Previous book">&#8592;</button>
+        <div class="thumbs" id="thumbs"></div>
+        <button type="button" class="ar" id="next" aria-label="Next book">&#8594;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#about{padding:40px 0 90px}
+#about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:48px;align-items:start}
+#about h2{font-size:clamp(46px,6vw,76px)}
+#about .hand{display:block;margin-top:14px;transform:rotate(-3deg)}
+#about .big{font:400 clamp(24px,2.6vw,32px)/1.3 "DM Serif Display",serif;margin:0 0 20px}
+#about p{margin:0 0 14px;max-width:60ch}
+@media(max-width:760px){#about .wrap{grid-template-columns:minmax(0,1fr);gap:18px}}
+</style>
+<section id="about" aria-labelledby="ah">
+  <div class="wrap">
+    <div><h2 id="ah">About FlyingDove</h2><span class="hand">no subtext. promise.</span></div>
+    <div>
+      <p class="big">I write romance for readers who are tired of guessing. If he loves her, <em>he says it.</em> If she's been betrayed, you'll feel every second of it.</p>
+      <p>My stories run on the big hooks: rejected mates, secret babies, stolen lives, revenge served slowly and second chances that cost everything. Some happen under a full moon in a wolf court. Some happen under stadium lights or in a billionaire's penthouse. All of them end with two people who refused to let go of the thread.</p>
+      <p>You can read my books on GoodNovel and Dreame.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+#follow{padding:20px 0 70px}
+#follow .wrap{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap}
+#follow h2{font-size:clamp(46px,7vw,96px);line-height:.95;max-width:12ch}
+#follow p{margin:14px 0 0;color:var(--mute);max-width:42ch}
+.mail{margin-top:10px!important;color:var(--ink)!important}.mail a{color:#ff4d6a;text-underline-offset:3px}
+.soc{display:flex;flex-wrap:wrap;gap:12px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #5a5660}.btn.ghost:hover{background:var(--ink);color:#121014}
+#tie{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--red);vertical-align:middle;margin-left:10px}
+footer{padding:0 0 40px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+</style>
+<section id="follow" aria-labelledby="fh">
+  <div class="wrap">
+    <div>
+      <h2 id="fh">Don't lose the thread.</h2>
+      <p>Follow along for chapter alerts, covers before anyone else sees them, and the lines that didn't make the cut.</p>
+      <p class="mail">Or write to me: <a href="mailto:authorflyingdove@gmail.com">authorflyingdove@gmail.com</a></p>
+    </div>
+    <div class="soc"><a class="btn ghost" href="https://www.tiktok.com/@author.flyingdove">Follow on TikTok</a><a class="btn ghost" href="https://www.instagram.com/authorflyingdove/">Follow on Instagram</a><a class="btn" href="https://www.facebook.com/author.flyingdove" id="fb">Follow on Facebook<span id="tie" aria-hidden="true"></span></a></div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>© 2026 FlyingDove. All stories are works of fiction.</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+{
+const books=[
+ {id:"blind",sc:"#241a3d",seal:"SECOND CHANCE",pre:"He Left Me ",tw:"Blind",post:" for Her, the Alpha King Wants Me Back",
+  tags:"Werewolf romance · Alpha King · second chance · fated mates · divorce · revenge",
+  q:"\u201cShe'll be blind by the full moon. Good. A blind Luna can't read what she signs.\u201d",
+  pitch:"Thirty days from losing her sight, Jules learns her husband signed away her treatment on purpose. That night the Alpha King who buried her five years ago is waiting in the dark of her bedroom. He believes she poisoned her sister, and the same poison is now killing her eyes.",
+  note:"hello, juliet.",where:"GoodNovel",status:"Ongoing",link:"https://www.novelol.com/goodnovel/share?sc=fxrw_0_bookDetail&bid=31001974313&uid=51872109&rd=4&l=bookDetail&type=3",mood:["wolves","revenge"],scene:"blind-scene",sfx:"blind-fx.png",fx:0.74,flip:true,glows:[[92.4,41,"c"],[76.4,11.3,"m"]]},
+ {id:"regret",sc:"#12303a",seal:"WIN BACK THE WIFE",pre:"The Alpha's ",tw:"Greatest Regret",post:"",
+  tags:"Werewolf romance · winning back the wife · second chance · hidden identity · hate to love · completed",
+  q:"One month to live. One wish: a father who shows up.",
+  pitch:"For four years Alpha Benjamin Kane treated Alice like furniture and refused to acknowledge their son, Lucian. When Lucian falls gravely ill, she trades Benjamin a divorce for one thing: thirty days of being a real father. He walks out before the thirty days are up. Three years later Alice comes back as a doctor, and the Alpha finds out exactly what he threw away.",
+  note:"too late, alpha.",where:"GoodNovel",status:"Completed, 287 chapters",link:"https://www.novelol.com/goodnovel/share?sc=fxrw_0_bookDetail&bid=31001384312&uid=51872109&rd=2&l=bookDetail&type=3",mood:["wolves","babies"],scene:"regret-scene",sfx:"regret-fx.png",fx:0.72,zoom:1.08,ax:0,small:true,glows:[[74.3,36.5,"c"],[58,8.6,"m"]],rain:[32,0,34,44]},
+ {id:"betrayal",sc:"#3a1220",seal:"LYCAN KING",pre:"My Mate's ",tw:"Betrayal",post:" And Rejection",
+  tags:"Werewolf romance · rejected mate · Lycan king · revenge · dark romance · completed",
+  q:"I took the blame to save him. He made my stepsister his Luna.",
+  pitch:"Hannah takes the blame for a death at her mate Coby's party, trusting him to free her once he's Alpha. Instead he rejects her, calls her a murderer and crowns her stepsister. Pregnant and on the run, she's captured by Xavier Bonnet, the cursed Lycan king, who believes she's the one soul who can heal him.",
+  note:"the lycan king saw her first.",where:"GoodNovel",status:"Completed, 340 chapters",link:"https://www.goodnovel.com/book/My-Mate-s-Betrayal-And-Rejection_31000805907",mood:["wolves","revenge","babies"]},
+ {id:"gone",sc:"#133a2f",seal:"FAKE MARRIAGE",pre:"He Wanted Me ",tw:"Gone",post:", Now He Wants Me Back",
+  tags:"Werewolf romance · secret pregnancy · fake marriage · rival Alpha · revenge",
+  q:"He told me his first love was carrying his child. He never knew I was carrying his heir.",
+  pitch:"After three years of marriage, Alpha Aiden tells Elena his childhood sweetheart is pregnant and he wants her gone. She leaves, secretly carrying his heir, and runs to his rival, Alpha London, who offers her a fake marriage: protection for her child, and revenge.",
+  note:"fake ring. real revenge.",where:"Dreame",link:"https://www.dreame.com/story/3927596288",mood:["wolves","revenge","babies"]},
+ {id:"triplets",sc:"#1e2a44",seal:"SECRET TRIPLETS",pre:"Rejected And Banished With His ",tw:"Triplets",post:"",
+  tags:"Werewolf romance · rejected omega · secret triplets · forgiveness · completed",
+  q:"He banished me for a crime I didn't commit. I came back to save the sons he never knew he had.",
+  pitch:"Orphaned omega Alana is rejected and banished by her mate, Alpha Kai Everest, for a crime she swears she didn't commit. Two years later, she has to walk back into his territory and beg for his help to rescue children he never knew were his.",
+  note:"three reasons to come back.",where:"GoodNovel",status:"Completed, 193 chapters",link:"https://www.goodnovel.com/book/Rejected-And-Banished-With-His-Triplets_31000580834",mood:["wolves","babies"]},
+ {id:"broken",sc:"#7d3441",seal:"SECRET TWINS",pre:"Broken, Unmated And ",tw:"Pregnant",post:"",
+  tags:"Werewolf romance · rejected mate · clinic mix-up · single mum · second chance · completed",
+  q:"Years of trying for his baby. When it finally happened, he said it wasn't his.",
+  pitch:"Meghan spent years trying to give her Alpha mate, Zack, a child. When she finally falls pregnant, a clinic mix-up means the baby isn't his, and he rejects her. She raises her twins alone and becomes a lawyer, until six years later her pack calls her home.",
+  note:"six years later, she's a lawyer.",where:"GoodNovel",status:"Completed, 140 chapters",link:"https://www.goodnovel.com/book/Broken-Unmated-And-Pregnant_31000520672",mood:["wolves","babies"]}
+];
+const moods=[
+ {k:"wolves",l:"Wolves and fated mates",why:"Moonlit courts, mate bonds and a heroine nobody believed."},
+ {k:"babies",l:"A child at stake",why:"A child who changes everything, and a father who learns too late."},
+ {k:"revenge",l:"Revenge, served slowly",why:"She was humiliated in public. Watch her take it all back."},
+ {k:"billionaire",l:"Billionaires",why:"Penthouses, galas and a man who answers to no one but her."},
+ {k:"sports",l:"Athletes",why:"Stadium lights, broken knees and the guy who stayed."},
+ {k:"stolen",l:"Stolen lives",why:"Someone wore her face. Now she wants her name back."}
+];
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const title=b=>esc(b.pre)+'<em>'+esc(b.tw)+'</em>'+esc(b.post);
+document.getElementById('shelf').innerHTML=books.map((b,i)=>
+ '<article class="book'+((b.flip?!(i%2):i%2)?' flip':'')+(b.scene?' has-scene':'')+(b.small?' small':'')+'" id="book-'+b.id+'">'+
+ '<div class="cover"><img src="'+b.id+'.webp" alt="'+esc(b.pre+b.tw+b.post)+' cloth-bound cover, foil-stamped title, tied with red thread" width="600" height="600" loading="lazy"><span class="knot"></span></div>'+
+ '<div><h3>'+title(b)+'</h3><p class="tags">'+esc(b.tags)+'</p><blockquote>'+esc(b.q)+'</blockquote><p class="pitch">'+esc(b.pitch)+'</p><p class="where">'+(b.status?esc(b.status)+' · ':'')+'Read it on <b>'+(b.link?'<a href="'+esc(b.link)+'">'+esc(b.where)+'</a>':esc(b.where))+'</b></p><span class="hand">'+esc(b.note)+'</span></div></article>').join('');
+
+if(books.length<2){document.getElementById('start').hidden=true;document.querySelector('a[href="#start"]').parentElement.hidden=true}
+for(const b of books)if(b.scene){const d=document.createElement('div');d.className='scene';d.dataset.for='book-'+b.id;d.dataset.zoom=b.zoom||1;d.dataset.ax=b.ax==null?0.55:b.ax;d.dataset.fx=b.fx||0.7;d.setAttribute('aria-hidden','true');
+ d.innerHTML='<div class="sc-in"><img src="'+b.scene+'.webp" srcset="'+b.scene+'-s.webp 836w, '+b.scene+'.webp 1672w" sizes="100vw" alt="" width="1672" height="941" loading="lazy">'+(b.sfx?'<canvas class="live" data-img="'+b.scene+'" data-fx="'+b.sfx+'"></canvas>':'')+(b.glows||[]).map(g=>'<span class="glow '+g[2]+'" style="left:'+g[0]+'%;top:'+g[1]+'%"></span>').join('')+(b.rain?'<span class="rain" style="left:'+b.rain[0]+'%;top:'+b.rain[1]+'%;width:'+b.rain[2]+'%;height:'+b.rain[3]+'%"></span>':'')+'</div>';document.body.appendChild(d)}
+const placeScenes=()=>{for(const d of document.querySelectorAll('.scene')){const a=document.getElementById(d.dataset.for);if(!a)continue;const r=a.getBoundingClientRect(),top=r.top+scrollY-40,h=r.height+80,W=document.documentElement.clientWidth;
+ d.style.top=top+'px';d.style.height=h+'px';const inn=d.firstElementChild;if(W<761){const iw=W*1.75,ih=iw*941/1672;inn.style.width=iw+'px';inn.style.height=ih+'px';inn.style.left=Math.max(W-iw,Math.min(0,W/2-iw*(+d.dataset.fx)))+'px';inn.style.top='40px';continue}
+ const iw=Math.max(W,h*1672/941)*(+d.dataset.zoom),ih=iw*941/1672;inn.style.width=iw+'px';inn.style.height=ih+'px';inn.style.left=((W-iw)*(+d.dataset.ax))+'px';inn.style.top=((h-ih)/2)+'px'}};
+const picks=document.getElementById('picks'),info=document.getElementById('info'),art=document.getElementById('artimg'),showEl=document.getElementById('show'),thumbs=document.getElementById('thumbs'),sealT=document.getElementById('sealtxt');
+picks.innerHTML=moods.filter(m=>books.some(b=>b.mood.includes(m.k))).map(m=>'<button type="button" id="mood-'+m.k+'" data-k="'+m.k+'" aria-pressed="false">'+esc(m.l)+'</button>').join('');
+thumbs.innerHTML=books.map((b,i)=>'<button type="button" data-i="'+i+'" aria-label="'+esc(b.pre+b.tw+b.post)+'"><img src="'+b.id+'.webp" alt="" width="60" height="60"></button>').join('');
+let idx=0,first=true;
+const set=(i,dir,k)=>{
+ idx=(i+books.length)%books.length;const b=books[idx];
+ const m=k?moods.find(x=>x.k===k):moods.find(x=>b.mood.includes(x.k));
+ for(const el of picks.querySelectorAll('button'))el.setAttribute('aria-pressed',el.dataset.k===m.k);
+ for(const el of thumbs.querySelectorAll('button'))el.setAttribute('aria-current',+el.dataset.i===idx);
+ showEl.style.setProperty('--sc',b.sc);
+ sealT.textContent=(b.seal+' \u00b7 ').repeat(b.seal.length>12?1:2);
+ info.innerHTML='<p class="count">'+(idx+1)+' of '+books.length+' · '+esc(m.why)+'</p><h3'+((b.pre+b.tw+b.post).length>34?' class="long"':'')+'>'+title(b)+'</h3><p class="q">'+esc(b.q)+'</p><p class="w">Read it on '+esc(b.where)+'</p>'+(b.link?'<a class="go" href="'+esc(b.link)+'">Read on '+esc(b.where)+'</a>':'<a class="go" href="#book-'+b.id+'">See the book</a>');
+ art.alt=b.pre+b.tw+b.post+' cover';
+ if(first||still.matches){art.src=b.id+'.webp';first=false;return}
+ art.classList.add('out');
+ setTimeout(()=>{art.src=b.id+'.webp';art.classList.remove('out');art.classList.add('pre');if(dir<0)art.style.transform='translateX(60px) rotate(8deg) scale(.92)';void art.offsetWidth;art.classList.remove('pre');art.style.transform=''},260);
+};
+picks.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const k=t.dataset.k;set(books.findIndex(x=>x.mood.includes(k)),1,k)});
+thumbs.addEventListener('click',e=>{const t=e.target.closest('button');if(t)set(+t.dataset.i,+t.dataset.i<idx?-1:1)});
+document.getElementById('prev').addEventListener('click',()=>set(idx-1,-1));
+document.getElementById('next').addEventListener('click',()=>set(idx+1,1));
+showEl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')set(idx+1,1);if(e.key==='ArrowLeft')set(idx-1,-1)});
+set(0,1);
+
+// The red thread: leaves the book in the hero, ties through a knot on every cover, ends at the Follow button.
+const svg=document.getElementById('thread'),path=document.getElementById('tpath');
+let L=0;
+const pt=(el,fx,fy)=>{const r=el.getBoundingClientRect();return[r.left+scrollX+r.width*fx,r.top+scrollY+r.height*fy]};
+const layout=()=>{
+ const W=document.documentElement.clientWidth,H=document.body.scrollHeight;
+ svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.style.height=H+'px';
+ placeScenes();
+ const pts=[];
+ const pic=document.getElementById('pic'),hero=document.getElementById('top'),stk=hero.firstElementChild;
+ const endTop=hero.offsetTop+hero.offsetHeight-stk.offsetHeight;
+ const ph=document.getElementById('pic');const p0=W<821?[W-2,ph.getBoundingClientRect().top+scrollY+ph.offsetHeight*0.82]:[W-2,endTop+stk.offsetHeight*0.86]; p0[0]=Math.min(p0[0],W-2); pts.push(p0);
+ for(const k of document.querySelectorAll('.knot'))pts.push(pt(k,.5,.5));
+ {const st=document.getElementById('start');if(!st.hidden)pts.push(pt(st,0.08,0.02));}
+ pts.push(pt(document.getElementById('about'),0.96,0.35));
+ pts.push(pt(document.getElementById('tie'),.5,.5));
+ let d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+ for(let i=1;i<pts.length;i++){
+  const [x0,y0]=pts[i-1],[x1,y1]=pts[i],dy=y1-y0,sw=(i%2?1:-1)*Math.min(W*0.28,260);
+  d+=' C'+(x0+sw).toFixed(1)+' '+(y0+dy*0.35).toFixed(1)+' '+(x1-sw).toFixed(1)+' '+(y1-dy*0.35).toFixed(1)+' '+x1.toFixed(1)+' '+y1.toFixed(1);
+ }
+ path.setAttribute('d',d);
+ L=path.getTotalLength();
+ path.style.strokeDasharray=L;
+ draw();
+};
+const draw=()=>{
+ if(still.matches){path.style.strokeDashoffset=0;return}
+ const hero=document.getElementById('top'),st=hero.offsetTop+hero.offsetHeight-innerHeight;
+ const max=document.body.scrollHeight-innerHeight-st;
+ const f=max>0?Math.max(0,Math.min(1,(scrollY-st+innerHeight*0.15)/(max+innerHeight*0.15))):1;
+ path.style.strokeDashoffset=(L*(1-f)).toFixed(1);
+};
+let raf=0;
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})},{passive:true});
+const ro=new ResizeObserver(layout);ro.observe(document.body);
+const img=document.getElementById('heroimg'),heroEl=document.getElementById('top');
+const scrub=()=>{
+ let p=1;
+ if(!still.matches){const span=heroEl.offsetHeight-heroEl.firstElementChild.offsetHeight;p=Math.max(0,Math.min(1,span>40?(scrollY-heroEl.offsetTop)/span:scrollY/Math.max(1,heroEl.offsetHeight)))}
+ window.__heroP=p;img.style.transform=still.matches?'':'scale('+(1.02+0.16*p).toFixed(4)+') translate('+(-1.5*p).toFixed(2)+'%,'+(-1*p).toFixed(2)+'%)';
+ document.getElementById('hint').style.opacity=scrollY>40?0:1;
+};
+addEventListener('scroll',()=>requestAnimationFrame(scrub),{passive:true});scrub();
+if(!still.matches&&matchMedia('(hover:hover)').matches){
+ document.getElementById('shelf').addEventListener('pointermove',e=>{const c=e.target.closest('.cover');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.firstElementChild.style.transform='rotateY('+(x*14).toFixed(1)+'deg) rotateX('+(-y*12).toFixed(1)+'deg) scale(1.03)'});
+ document.getElementById('shelf').addEventListener('pointerout',e=>{const c=e.target.closest('.cover');if(c&&!c.contains(e.relatedTarget))c.firstElementChild.style.transform=''});
+}
+if(!still.matches&&'IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -10% 0px'});
+ for(const el of document.querySelectorAll('.book,#show,#about .wrap,#follow .wrap')){el.classList.add('rv');io.observe(el)}
+}
+addEventListener('load',layout);
+document.fonts&&document.fonts.ready.then(layout);
+layout();
+}
+
+// Cinematic dust: a slow beam of light over the book, dust drifting through it, and a few loose red fibres from the thread.
+{
+const cv=document.getElementById('dust'),cx=cv.getContext('2d'),heroE=document.getElementById('top');
+const still2=matchMedia('(prefers-reduced-motion: reduce)');
+let W=0,H=0,dpr=1,beam=null,ps=[],run=true,t0=performance.now();
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const build=()=>{
+ dpr=Math.min(devicePixelRatio||1,1.5);W=cv.clientWidth;H=cv.clientHeight;
+ cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ beam=document.createElement('canvas');beam.width=W;beam.height=H;const b=beam.getContext('2d');
+ // light source top right, falling down-left across the book
+ const sx=W*0.86,sy=-H*0.15,ang=Math.atan2(H*0.95,-W*0.3);
+ b.filter='blur('+Math.round(W*0.025)+'px)';b.save();b.translate(sx,sy);b.rotate(ang-Math.PI/2);
+ const len=Math.hypot(W,H)*1.1;
+ for(let i=0;i<5;i++){const w0=18+i*16,w1=W*(0.16+i*0.05);
+  const g=b.createLinearGradient(0,0,0,len);g.addColorStop(0,'rgba(255,236,214,'+(0.07-i*0.011)+')');g.addColorStop(.55,'rgba(255,226,200,'+(0.045-i*0.007)+')');g.addColorStop(1,'rgba(255,220,190,0)');
+  b.fillStyle=g;b.beginPath();b.moveTo(-w0,0);b.lineTo(w0,0);b.lineTo(w1,len);b.lineTo(-w1,len);b.closePath();b.fill()}
+ b.restore();b.filter='none';
+ const fade=b.createLinearGradient(0,H*0.72,0,H);fade.addColorStop(0,'rgba(0,0,0,0)');fade.addColorStop(1,'rgba(0,0,0,1)');b.globalCompositeOperation='destination-out';b.fillStyle=fade;b.fillRect(0,H*0.72,W,H*0.28);b.globalCompositeOperation='source-over';
+ const hz=b.createRadialGradient(W*0.68,H*0.62,10,W*0.68,H*0.62,W*0.42);hz.addColorStop(0,'rgba(255,214,190,.07)');hz.addColorStop(1,'rgba(255,214,190,0)');b.fillStyle=hz;b.fillRect(0,0,W,H);
+ // beam axis for brightness test
+ beam.ax=sx;beam.ay=sy;beam.dx=Math.cos(ang);beam.dy=Math.sin(ang);
+ const n=Math.round(Math.min(170,W*H/9000));ps=[];
+ for(let i=0;i<n;i++)ps.push(mk(true));
+ for(let i=0;i<7;i++)ps.push(mk(true,true));
+};
+const mk=(any,fib)=>({x:rnd(0,W),y:any?rnd(0,H):H+10,z:rnd(.25,1),vx:rnd(-.06,.06),vy:rnd(-.12,-.02),ph:rnd(0,6.28),fib:!!fib,len:rnd(10,26),rot:rnd(0,6.28),vr:rnd(-.004,.004)});
+const inBeam=(x,y)=>{const px=x-beam.ax,py=y-beam.ay,along=px*beam.dx+py*beam.dy,perp=Math.abs(-px*beam.dy+py*beam.dx);const half=18+along*0.28;return Math.max(0,1-perp/Math.max(half,1))};
+const frame=now=>{
+ const t=(now-t0)/1000;
+ const span=heroE.offsetHeight-heroE.firstElementChild.offsetHeight,prog=span>0?Math.max(0,Math.min(1,(scrollY-heroE.offsetTop)/span)):1;
+ cx.clearRect(0,0,W,H);
+ cx.globalAlpha=0.28+0.12*prog+0.04*Math.sin(t*0.4);cx.drawImage(beam,0,0);cx.globalAlpha=1;
+ for(const p of ps){
+  p.x+=p.vx*p.z+Math.sin(t*0.3+p.ph)*0.05*p.z;p.y+=p.vy*p.z;p.rot+=p.vr;
+  if(p.y<-30||p.x<-30||p.x>W+30)Object.assign(p,mk(false,p.fib),{x:rnd(0,W)});
+  const lit=inBeam(p.x,p.y),tw=0.75+0.25*Math.sin(t*1.3+p.ph*3);
+  if(p.fib){
+   const a=(0.22+0.6*lit)*p.z*tw;cx.strokeStyle='rgba(211,20,58,'+a.toFixed(3)+')';cx.lineWidth=1.1*p.z;cx.lineCap='round';
+   cx.beginPath();const c=Math.cos(p.rot),s2=Math.sin(p.rot),L=p.len*p.z;cx.moveTo(p.x-c*L/2,p.y-s2*L/2);cx.quadraticCurveTo(p.x+s2*L*0.25,p.y-c*L*0.25,p.x+c*L/2,p.y+s2*L/2);cx.stroke();
+  }else{
+   const a=(0.05+0.75*lit)*p.z*tw,r=(0.5+1.6*p.z)*(1+lit*0.6);
+   cx.fillStyle='rgba(255,240,225,'+a.toFixed(3)+')';cx.beginPath();cx.arc(p.x,p.y,r,0,6.283);cx.fill();
+   if(lit>0.5&&p.z>0.8){cx.fillStyle='rgba(255,232,210,'+(a*0.08).toFixed(3)+')';cx.beginPath();cx.arc(p.x,p.y,r*4,0,6.283);cx.fill()}
+  }
+ }
+ if(run&&!still2.matches)requestAnimationFrame(frame);
+};
+build();
+new ResizeObserver(()=>{build();if(still2.matches)frame(performance.now())}).observe(cv);
+if(still2.matches){frame(performance.now())}else{
+ new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;requestAnimationFrame(frame)}run=v}).observe(heroE);
+ requestAnimationFrame(frame);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)run=false;else if(!run&&!still2.matches){run=true;requestAnimationFrame(frame)}});
+}
+
+// Living photo: WebGL shader over the hero photo. Ribbon sway, breathing light with moving rays, slight depth drift, and a film-style fade up from black.
+{
+const cv=document.getElementById('live'),box=document.getElementById('pic');
+const red=matchMedia('(prefers-reduced-motion: reduce)');
+const gl=cv.getContext('webgl',{premultipliedAlpha:false,antialias:false});
+if(gl){
+ const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+ const fs=`precision mediump float;
+ uniform sampler2D img,fx;uniform vec2 res,isz,pos;uniform float t,zoom,intro,mx,my;
+ void main(){
+  vec2 fc=gl_FragCoord.xy;fc.y=res.y-fc.y;
+  float sc=max(res.x/isz.x,res.y/isz.y)*zoom;
+  vec2 off=(res-isz*sc)*pos;
+  vec2 uv=(fc-off)/(isz*sc);
+  vec4 f4=texture2D(fx,uv);vec3 f=f4.rgb;
+  float ph=fract(t/4.6);float tug=smoothstep(.0,.13,ph)*(1.-smoothstep(.2,.95,ph));
+  uv-=vec2(.0045,-.0075)*tug*f4.a;
+  f=texture2D(fx,uv).rgb;
+  float d=f.b;
+  uv+=vec2(mx,my)*(d-.5)*.012;
+  float rb=f.r;
+  vec2 w=vec2(sin(t*1.25+uv.y*24.+uv.x*9.),cos(t*1.05+uv.x*21.))*.0042*rb;
+  w+=vec2(sin(t*.6+uv.y*7.),0.)*.0016*rb;
+  vec3 c=texture2D(img,uv+w).rgb;
+  float L=f.g;
+  vec2 dir=normalize(vec2(-.42,1.));
+  float along=dot(uv-vec2(.86,-.1),vec2(dir.y,-dir.x));
+  float rays=.5+.5*sin(along*46.+t*.35)*sin(along*17.-t*.21);
+  float breathe=.5+.5*sin(t*.55);
+  c+=vec3(1.,.78,.52)*L*(.05+.07*breathe+.09*rays*L);
+  c*=mix(.86,1.,L*.5+.5)+.03*sin(t*7.3)*.15;
+  float v=smoothstep(1.15,.35,length((fc/res-vec2(.62,.5))*vec2(1.,.9)));
+  c*=mix(.72,1.,v);
+  float lit=smoothstep(0.,.55,intro);float beam=smoothstep(.15,.9,intro);
+  c*=mix(.0,1.,lit)*mix(.55,1.,mix(1.,beam,L));
+  gl_FragColor=vec4(c,1.);
+ }`;
+ const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+ if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
+  gl.useProgram(pr);
+  const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const pl=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);
+  const U=n=>gl.getUniformLocation(pr,n);
+  const tex=(unit,src)=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);ok(im)};im.onerror=no;im.src=src});
+  const small=innerWidth<900;
+  Promise.all([tex(0,small?'hero-s.webp':'hero.webp'),tex(1,'hero-fx.png')]).then(()=>{
+   gl.uniform1i(U('img'),0);gl.uniform1i(U('fx'),1);gl.uniform2f(U('isz'),1672,941);
+   let W=0,H=0,mx=0,my=0,tx=0,ty=0,run=true;const t0=performance.now();
+   const size=()=>{const dpr=Math.min(devicePixelRatio||1,1.5);W=box.clientWidth;H=box.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U('res'),cv.width,cv.height);
+    const mob=W<821;gl.uniform2f(U('pos'),mob?.79:.62,mob?.5:.55)};
+   size();new ResizeObserver(size).observe(box);
+   addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2},{passive:true});
+   const frame=now=>{
+    const t=(now-t0)/1000;
+    mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+    const drift=red.matches?0:Math.sin(t*.13)*.35;
+    gl.uniform1f(U('t'),red.matches?0:t);
+    gl.uniform1f(U('intro'),red.matches?1:Math.min(1,t/2.6));
+    gl.uniform1f(U('zoom'),1.02+0.16*(window.__heroP||0)+(red.matches?0:Math.min(1,t/9)*.025));
+    gl.uniform1f(U('mx'),mx*.6+drift);gl.uniform1f(U('my'),my*.4);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    if(run&&!red.matches)requestAnimationFrame(frame);
+   };
+   box.classList.add('gl');
+   requestAnimationFrame(frame);
+   new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run&&!red.matches){run=true;requestAnimationFrame(frame)}run=v}).observe(box);
+   document.addEventListener('visibilitychange',()=>{if(document.hidden)run=false;else if(!run&&!red.matches){run=true;requestAnimationFrame(frame)}});
+   addEventListener('scroll',()=>{if(red.matches)requestAnimationFrame(frame)},{passive:true});
+  }).catch(()=>{});
+ }
+}
+}
+
+// Living scenes: curtains and leaves sway, clouds drift across the sky, candle and lamp light flicker, the flame dances.
+{
+const red2=matchMedia('(prefers-reduced-motion: reduce)');
+const FS=`precision mediump float;uniform sampler2D img,fx;uniform vec2 res;uniform float t;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+void main(){vec2 uv=gl_FragCoord.xy/res;uv.y=1.-uv.y;
+ vec4 f=texture2D(fx,uv);
+ float g1=sin(t*.8+uv.y*7.)+.5*sin(t*1.9+uv.y*15.+uv.x*4.);
+ uv.x+=g1*.0032*f.r;uv.y+=sin(t*.6+uv.x*9.)*.0012*f.r;
+ float fl=n(vec2(t*7.,1.3))*.7+n(vec2(t*15.,4.1))*.3;
+ uv+=vec2(sin(t*11.+uv.y*90.)*.0016,-.0022*fl)*f.a;
+ vec3 c=texture2D(img,uv).rgb;
+ float cl=fbm(vec2(uv.x*5.5-t*.022,uv.y*9.+t*.004));
+ float cl2=fbm(vec2(uv.x*11.-t*.04,uv.y*16.)+3.);
+ c=mix(c,c*.72,f.b*smoothstep(.45,.75,cl)*.8);
+ c+=vec3(.55,.65,.85)*f.b*smoothstep(.5,.85,cl2)*.16;
+ c*=1.+f.g*(fl-.5)*.55;c+=vec3(1.,.62,.3)*f.g*.05*fl;
+ c+=vec3(1.,.8,.5)*f.a*(.25+.35*fl);
+ gl_FragColor=vec4(c,1.);}`;
+const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const start=cv=>{
+ const gl=cv.getContext('webgl');if(!gl)return;
+ const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+ if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;gl.useProgram(pr);
+ const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const pl=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);
+ const U=k=>gl.getUniformLocation(pr,k);
+ const tex=(u,src)=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,tx);for(const [a,b] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);ok()};im.onerror=no;im.src=src});
+ const big=innerWidth>900;
+ Promise.all([tex(0,cv.dataset.img+(big?'.webp':'-s.webp')),tex(1,cv.dataset.fx)]).then(()=>{
+  gl.uniform1i(U('img'),0);gl.uniform1i(U('fx'),1);
+  const size=()=>{const dpr=Math.min(devicePixelRatio||1,1.25);cv.width=Math.round(cv.clientWidth*dpr);cv.height=Math.round(cv.clientHeight*dpr);gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U('res'),cv.width,cv.height);draw(performance.now())};
+  let run=false;const t0=performance.now()-Math.random()*20000;
+  const draw=now=>{gl.uniform1f(U('t'),red2.matches?3:(now-t0)/1000);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+  const loop=now=>{draw(now);if(run)requestAnimationFrame(loop)};
+  new ResizeObserver(size).observe(cv);size();
+  cv.parentElement.classList.add('gl');
+  const host=document.getElementById(cv.closest('.scene').dataset.for);
+  new IntersectionObserver(es=>{const v=es[0].isIntersecting&&!red2.matches&&!document.hidden;if(v&&!run){run=true;requestAnimationFrame(loop)}if(!v)run=false},{rootMargin:'100px'}).observe(host);
+ }).catch(()=>{});
+};
+const go=()=>{for(const cv of document.querySelectorAll('canvas.live'))start(cv)};
+if('IntersectionObserver' in window){const io=new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();go()}},{rootMargin:'400px'});io.observe(document.getElementById('books'))}
+}
+</script>
+</body>
+</html>
